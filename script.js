@@ -7,13 +7,26 @@ function playGame(){
     let humanScore = 0;
     let computerScore = 0;
 
+    //selection representing variables initialised
+    let humanSelection;
+    let computerSelection;
+
     //choice functions declared (case insensitive)
     function getComputerChoice() {
-        return Math.floor(Math.random() * 3);
+        let value = Math.floor(Math.random() * 3);
+        if (value == 2) {
+            computerSelection = "rock";
+        } else if (value == 1) {
+            computerSelection ="paper";
+        } else if (value == 0) {
+            computerSelection = "scissors";
+        };
+        return value;
     };
 
     function getHumanChoice() {
         value = prompt("Your Choice : ");
+        humanSelection = value;
         if (value.toLowerCase() === "rock") {
             return 0;
         }
@@ -49,8 +62,7 @@ function playGame(){
         }
 
         //displays the winner and the score
-        console.log(result);
-        console.log(`Your Score = ${humanScore}\nComputer Score = ${computerScore}`);
+        console.log(`Your Choice : ${humanSelection}\nComputer Choice : ${computerSelection}\n${result}\nYour Score = ${humanScore}\nComputer Score = ${computerScore}`);
     }
     //call the playRound five times
     for(let i = 0; i < 5; i++) {
