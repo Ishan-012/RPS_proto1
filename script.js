@@ -2,6 +2,8 @@
 
 //function to playGame declared
 function playGame(){
+    const res = document.getElementById("result");
+    const win = document.getElementById("finalScore");
 
     //global score variables initalised
     let humanScore = 0;
@@ -24,19 +26,48 @@ function playGame(){
         return value;
     };
 
-    function getHumanChoice() {
-        value = prompt("Your Choice : ");
-        humanSelection = value;
-        if (value.toLowerCase() === "rock") {
-            return 0;
+    // function getHumanChoice() {
+    //     value = prompt("Your Choice : ");
+    //     humanSelection = value;
+    //     if (value.toLowerCase() === "rock") {
+    //         return 0;
+    //     }
+    //     else if (value.toLowerCase() === "paper") {
+    //         return 1;
+    //     }
+    //     else if (value.toLowerCase() === "scissors") {
+    //         return 2;
+    //     }
+    // };
+
+    const div = document.querySelector("div");
+
+    function updateFinalScore() {
+        if (humanScore === 5 && computerScore < 5) {
+            win.textContent = "You Won The Round!";
+        } else if (humanScore < 5 && computerScore === 5) {
+            win.textContent = "Computer Won The Round!";
+        } else if (humanScore === 5 && computerScore === 5) {
+            win.textContent = "It's a Tie!";
         }
-        else if (value.toLowerCase() === "paper") {
-            return 1;
+    }
+
+    div.addEventListener("click", (e) => {
+        let humanChoice;
+        humanSelection = e.target.id;
+        switch(humanSelection) {
+            case "rock":
+                humanChoice = 0;
+                break;
+            case "paper":
+                humanChoice = 1;
+                break;
+            case "scissors":
+                humanChoice = 2;
         }
-        else if (value.toLowerCase() === "scissors") {
-            return 2;
-        }
-    };
+        const computerChoice = getComputerChoice()
+        playRound(humanChoice, computerChoice);
+    })
 
     //declare playRound function
     function playRound(humanChoice, computerChoice) {
@@ -56,26 +87,17 @@ function playGame(){
         };
 
         //displays the winner and the score
-        console.log(`Your Choice : ${humanSelection}\nComputer Choice : ${computerSelection}\n${result}\nYour Score = ${humanScore}\nComputer Score = ${computerScore}`);
+       res.innerText = `Your Choice : ${humanSelection}\nComputer Choice : ${computerSelection}\n${result}\nYour Score = ${humanScore}\nComputer Score = ${computerScore}`;
+
+       updateFinalScore();
     }
     //call the playRound five times
-    for(let i = 0; i < 5; i++) {
-        const humanChoice = getHumanChoice();
-        const computerChoice = getComputerChoice();
+    // for(let i = 0; i < 5; i++) {
+    //     const humanChoice = getHumanChoice();
+    //     const computerChoice = getComputerChoice();
 
-        playRound(humanChoice, computerChoice);
-    }
-
-    //declare the winner along with scorecards
-    console.log(`\n\n\n`)
-    console.log(`Your final Score = ${humanScore}\nComputer's final Score = ${computerScore}`)
-    if (humanScore > computerScore) {
-        console.log("Winner of this game : Human");
-    }else if (computerScore > humanScore) {
-        console.log("Winner of the game : Computer");
-    }else {
-        console.log("It's a Tie!")
-    }
+    //     playRound(humanChoice, computerChoice);
+    // }
 }
 
-playGame()
+playGame();
